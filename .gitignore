@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 team-wrapped.html
 .cache/
+approved.json
