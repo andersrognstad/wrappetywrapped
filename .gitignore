@@ -1,0 +1,5 @@
+.idea/
+slack.json
+__pycache__/
+.DS_Store
+team-wrapped.html
