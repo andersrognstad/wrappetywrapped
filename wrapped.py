@@ -2,7 +2,7 @@ import re
 from zoneinfo import ZoneInfo
 import argparse, collections, datetime as dt, json, pathlib, subprocess, random, html, sys, time, concurrent.futures as cf
 p=argparse.ArgumentParser(); p.add_argument('repo',nargs='?'); p.add_argument('--approved',default='approved.json',help='fil med godkjente verdier for --public-safe'); p.add_argument('--demo',action='store_true'); p.add_argument('--public-safe',action='store_true')
-p.add_argument('--workers',type=int,default=6,help='antall parallelle kall for PR-detaljer (default 6)'); p.add_argument('-v','--verbose',action='store_true',help='logg hvert enkelt API-kall'); p.add_argument('--refresh',action='store_true',help='ignorer lokal cache og hent GitHub-data på nytt'); a=p.parse_args()
+p.add_argument('--workers',type=int,default=6,help='antall parallelle kall for PR-detaljer (default 6)'); p.add_argument('-v','--verbose',action='store_true',help='logg hvert enkelt API-kall'); p.add_argument('--refresh',action='store_true',help='ignorer lokal cache og hent GitHub-data på nytt'); p.add_argument('--site-url',default='https://andersrognstad.github.io/wrappetywrapped/',help='publisert adresse, brukes til forhåndsvisning (og:image)'); a=p.parse_args()
 root=pathlib.Path(__file__).parent; start='2026-01-01'; end=min(dt.date.today().isoformat(),'2026-12-31'); cards=[]; rng=random.Random(2026)
 T0=time.monotonic()
 def log(msg): print(f'[{time.monotonic()-T0:6.1f}s] {msg}',file=sys.stderr,flush=True)
@@ -99,7 +99,7 @@ quiz('Weekend Warriors · Hvor mange PR-er ble merget i helgen?',sum(local_day(x
 if prs:
     days=['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag']; counts=collections.Counter(local_day(x) for x in prs); winners=[days[k] for k,v in counts.items() if v==max(counts.values())]; card('Your Favourite Day to Ship · Hvilken ukedag merget vi flest PR-er?',' / '.join(winners),f'{max(counts.values())} mergede PR-er','Fredagsdeploy er en livsstil.' if 'Fredag' in winners else 'Fredagsdeploy? Aldri hørt om.',days if len(winners)==1 else [])
     names=[m.capitalize() for m in MND]; mc=collections.Counter(oslo(x['merged_at']).month-1 for x in prs); top=[names[k] for k,v in mc.items() if v==max(mc.values())]
-    card('Peak Season · Hvilken måned merget vi flest PR-er?',' / '.join(top),'','Da gikk det unna.',names if len(top)==1 else [])
+    card('Peak Season · Hvilken måned merget vi flest PR-er?',' / '.join(top),f'{max(mc.values())} mergede PR-er','Da gikk det unna.',names if len(top)==1 else [])
 quiz('Give and Take · Hvor mange kodelinjer la vi til?',sum(x['additions'] for x in prs),'','Og ikke alle var YAML.')
 quiz('Give and Take · Hvor mange kodelinjer slettet vi?',sum(x['deletions'] for x in prs),'','Den beste koden er den du sletter.')
 if prs:
@@ -116,4 +116,4 @@ if a.public_safe and not a.demo:
     print(f'Lokale toppord (godkjenn ufarlige ord i approved_commit_words i {a.approved}):',words.most_common(15))
     words=collections.Counter({w:n for w,n in words.items() if w in allowed})
 if words: card('Your Top Words · Hvilke ord brukte vi mest i commit-meldingene?',' · '.join(w for w,n in words.most_common(5)),'de fem vanligste '+('godkjente ' if a.public_safe else '')+'ordene i commit-titler','Poesi, rett fra main.')
-template=(root/'template.html').read_text(); data=json.dumps(cards,ensure_ascii=True).replace('<','\\u003c'); out=template.replace('__TOPLINE__','<small>FIKTIV DEMO · '+html.escape(start+' – '+end)+'</small>' if a.demo else '').replace('__DATA__',data); target=pathlib.Path('demo.html' if a.demo else 'index.html' if a.public_safe else 'team-wrapped.html'); target.write_text(out); print(f'Ferdig: {target}')
+template=(root/'template.html').read_text(); data=json.dumps(cards,ensure_ascii=True).replace('<','\\u003c'); out=template.replace('__TOPLINE__','<small>FIKTIV DEMO · '+html.escape(start+' – '+end)+'</small>' if a.demo else '').replace('__DATA__',data).replace('__SITE__',html.escape(a.site_url.rstrip('/')+'/')); target=pathlib.Path('demo.html' if a.demo else 'index.html' if a.public_safe else 'team-wrapped.html'); target.write_text(out); print(f'Ferdig: {target}')

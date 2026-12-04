@@ -9,3 +9,4 @@ Publisering: python3 wrapped.py ORG/REPO --public-safe lager index.html. Kort me
 Skriptet skriver ut hvilke verdier som må godkjennes. Gå gjennom tall og titler manuelt før publisering. Ikke publiser rådata.
 Henting: fremdrift og rate limit logges til stderr. --workers N styrer parallelle PR-kall (default 6), -v logger hvert API-kall. PR-listen hentes nyest først og stopper når sidene er eldre enn perioden.
 Cache: første kjøring lagrer GitHub-data i .cache/ORG__REPO.json; senere kjøringer bruker cachen uten API-kall. --refresh henter på nytt. Cachen inneholder PR- og commit-titler: ikke del den (.cache/ er i .gitignore).
+Forhåndsvisning (Slack o.l.): og:image peker til <site-url>/og.png. Standard --site-url er https://andersrognstad.github.io/wrappetywrapped/. og.png lages fra og-image.html (kommando øverst i filen). Publiser index.html og og.png sammen.

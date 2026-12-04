@@ -1,0 +1,19 @@
+<!doctype html><html lang="nb"><meta charset="utf-8"><title>OG-bilde</title>
+<!-- Kilde for og.png (1200x630). Lag på nytt med:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=og.png "file://$PWD/og-image.html" -->
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:system-ui,sans-serif;background:radial-gradient(ellipse at top,#1d4d3a 0%,#0c2a20 55%,#07180f 100%);position:relative}
+.snow b{position:absolute;border-radius:50%;background:#fff}
+.lights{position:absolute;left:60px;right:60px;top:38px;display:flex;justify-content:space-between;border-top:3px solid #0a2018;border-radius:50%/0 0 100% 100%;height:30px}
+.lights i{width:20px;height:30px;border-radius:50%;margin-top:-3px;background:var(--c);box-shadow:0 0 22px 6px var(--c)}
+.lights i:nth-child(4n+1){--c:#ff4b4b}.lights i:nth-child(4n+2){--c:#ffd34e}.lights i:nth-child(4n+3){--c:#4be08a}.lights i:nth-child(4n){--c:#6fc3ff}
+.card{position:absolute;left:90px;right:90px;top:100px;bottom:60px;border-radius:40px;background:#b3202a radial-gradient(#ffffff1a 2px,transparent 2.2px) 0 0/30px 30px;color:#fff8ec;padding:56px 70px;box-shadow:0 30px 70px #000a,inset 0 0 0 8px #ffffff22}
+.card::after{content:'';position:absolute;inset:16px;border:3px dashed #fff8ec;border-radius:28px;opacity:.25}
+small{font-weight:700;letter-spacing:.12em;font-size:26px;color:#f7e7b4}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:96px;line-height:1.02;margin:22px 0 26px}
+p{font-size:32px;margin:0;font-weight:600}
+.deco{position:absolute;right:60px;top:46px;font-size:120px}
+</style><div class="snow" id="s"></div><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="card"><span class="deco">🎄</span><small>✨ FASIT WRAPPED 2026</small><h1>Fasit. Github.<br>Wrapped.</h1><p>Hvor godt husker du året? Ta julequizen 🎁</p></div>
+<script>let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;for(let n=0;n<90;n++){const b=document.createElement('b'),z=2+R()*5;b.style.cssText=`left:${R()*1200}px;top:${R()*630}px;width:${z}px;height:${z}px;opacity:${.3+R()*.6}`;s.append(b)}</script></html>
